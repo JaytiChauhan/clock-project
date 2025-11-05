@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Button Example</title>
+</head>
+<body>
+  <h2 id="text"></h2>
+  <button id="editBtn">Edit</button>
+  <button id="saveBtn" style="display:none;">Save</button>
+
+  <script>
+    let textElement = document.getElementById("text");
+    let editBtn = document.getElementById("editBtn");
+    let saveBtn = document.getElementById("saveBtn");
+    let inputBox;
+
+    editBtn.addEventListener("click", function() {
+      // Text ko input box me convert karna
+      let currentText = textElement.innerText;
+      inputBox = document.createElement("input");
+      inputBox.type = "text";
+      inputBox.value = currentText;
+
+      textElement.replaceWith(inputBox);
+      editBtn.style.display = "none";
+      saveBtn.style.display = "inline";
+    });
+
+    saveBtn.addEventListener("click", function() {
+      // Input box se wapas text banana
+      let newText = inputBox.value;
+      let newHeading = document.createElement("h2");
+      newHeading.id = "text";
+      newHeading.innerText = newText;
+
+      inputBox.replaceWith(newHeading);
+      textElement = newHeading;
+
+      editBtn.style.display = "inline";
+      saveBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit & Delete Example</title>
+  <style>
+
+    .taskbar {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      display: flex;
+      gap: 10px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #editBtn { background: #4CAF50; color: white; }
+    #saveBtn { background: #2196F3; color: white; display: none; }
+    #deleteBtn { background: #f44336; color: white; }
+  </style>
+</head>
+<body>
+  <h2 id="text"></h2>
+
+  
+  <div class="taskbar">
+    <button id="editBtn">Edit</button>
+    <button id="saveBtn">Save</button>
+    <button id="deleteBtn">Delete</button>
+  </div>
+
+  <script>
+    let textElement = document.getElementById("text");
+    let editBtn = document.getElementById("editBtn");
+    let saveBtn = document.getElementById("saveBtn");
+    let deleteBtn = document.getElementById("deleteBtn");
+    let inputBox;
+
+  
+    editBtn.addEventListener("click", function() {
+      let currentText = textElement.innerText;
+      inputBox = document.createElement("input"); // aa edit mate
+      inputBox.type = "text";
+      inputBox.value = currentText;
+
+      textElement.replaceWith(inputBox);
+      editBtn.style.display = "none";
+      saveBtn.style.display = "inline";
+    });
+
+    saveBtn.addEventListener("click", function() {    
+      let newText = inputBox.value;                   // aa save mate
+      let newHeading = document.createElement("h2");
+      newHeading.id = "text";
+      newHeading.innerText = newText;
+
+      inputBox.replaceWith(newHeading);
+      textElement = newHeading;
+
+      editBtn.style.display = "inline";
+      saveBtn.style.display = "none";
+    });
+
+    deleteBtn.addEventListener("click", function() {
+      alert("User you can not delete");
+    });        // aa  delete  button
+  </script>
+</body>
+</html>
