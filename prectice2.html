@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>number guessing game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body style ="background-color: rgb(165, 42, 122);color: azure;">
+    <nav>
+        <a href="/" aria-current = "page">Home</a>
+        <a target="_blank" href="">jayti project</a>
+
+    </nav>
+    <style>
+    h1 {
+        text-align : center;
+        color :rgb(167, 232, 243);
+    }
+    p {
+       text-align : center;
+        color :rgb(167, 232, 243);
+
+    }
+    </style>
+
+    <div id="wrapper">
+        <h1>GUESS A NUMBER</h1>
+        <h3>
+        <p>try a number</p>
+        <p>u have a 10 attemps</p>
+        </h3>
+    </div>
+    <br>
+    <style>
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  height: 5cqmin; 
+}
+#guessField {
+  width: 150px;   
+    height: 40px;
+  font-size: 18px;
+  padding: 5px;  
+  border-radius: 10px;     
+}
+#subt{
+    width: 150px;   
+  height: 40px;
+  font-size: 18px;
+  padding: 5px;  
+  border-radius: 10px;     
+
+}
+</style>
+    
+
+     
+    <form class="form"><br><br>
+  <label for="guessField" id="guess">Guess a number</label>
+  <input type="text" id="guessField" class="guessField"><br>
+  <input type="submit" id="subt" value="Submit Guess" class="guessSubmit"><br>
+</form>
+    <style>
+    h3 {
+        text-align : center;
+        color :white;
+    }
+    </style>
+
+
+<div class="resultParas">
+    <br><br><br>
+
+  <h3>Previous guesses: <span class="guesses"></span></h3>
+  <h3>Guesses remaining: <span class="lastresult"></span></h3>
+  <p class="lawOrHi"></p>
+</div>
+
+    <script src="two_prectice.js"></script>
+    
+</body>
+</html>
